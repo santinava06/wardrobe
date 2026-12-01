@@ -1,0 +1,24 @@
+.calendar-panel { margin-bottom: var(--space-6); }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+.calendar-header h2::first-letter { text-transform: capitalize; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.calendar-weekday { text-align: center; color: var(--muted); font-size: .8rem; }
+.calendar-day { position: relative; min-height: 70px; display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-2); border: 1px solid var(--line); border-radius: 7px; }
+.calendar-day:hover, .calendar-day.has-uses { background: var(--tint); border-color: var(--accent); }
+.calendar-day small { color: var(--olive); margin-top: var(--space-1); }
+.calendar-add { position: absolute; top: 9px; right: var(--space-2); color: var(--muted); }
+.history-section, .usage-section { margin-top: 35px; }
+.history-list { list-style: none; display: grid; gap: 10px; padding: 0; }
+.history-entry { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.history-entry time { color: var(--olive); text-transform: capitalize; font-size: .82rem; }
+.history-entry h3 { margin-top: 5px; }
+.history-entry p { color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; }
+.history-entry .history-notes { white-space: pre-wrap; color: var(--text); }
+.history-form { max-width: 620px; }
+.usage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.usage-grid h2 { font-size: 1.55rem; }
+.usage-ranking { list-style: none; padding: 0; margin: 0; }
+.usage-ranking li { display: flex; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 0; }
+.usage-ranking li a { overflow-wrap: anywhere; }
+.usage-ranking strong { color: var(--olive); white-space: nowrap; font-size: .8rem; }
+@media (max-width: 700px) { .calendar-grid { gap: 3px; } .calendar-day { min-height: 48px; padding: var(--space-1); font-size: .82rem; } .calendar-day small { font-size: .62rem; } .calendar-add { display: none; } .history-entry { align-items: flex-start; flex-direction: column; } .usage-grid { grid-template-columns: 1fr; } }

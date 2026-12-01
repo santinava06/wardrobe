@@ -1,0 +1,22 @@
+.discover-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: var(--space-4); align-items: start; }
+.discover-weather-title, .discover-weather p, .weather-reading p { display: flex; align-items: center; gap: 7px; }
+.discover-weather-title { margin-bottom: var(--space-4); }
+.discover-weather h2 { margin: 0; }
+.discover-weather > p, .discover-controls p, .discover-results .section-heading p { color: var(--muted); margin-top: 7px; }
+.discover-weather .text-link { margin-top: 15px; }
+.weather-reading { display: grid; gap: 2px; }
+.weather-reading strong { font: 3.2rem/1 var(--serif); }
+.weather-reading span { color: var(--olive); }
+.weather-reading p { color: var(--muted); margin-top: var(--space-2); font-size: .84rem; }
+.discover-controls .section-heading svg { color: var(--olive); flex: 0 0 auto; }
+.discover-results { grid-column: 1 / -1; margin-top: var(--space-4); }
+.recommendation + .recommendation { margin-top: 14px; }
+.recommendation-label { color: var(--olive); font-size: .72rem; font-weight: 750; letter-spacing: .08em; }
+.recommendation-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: var(--space-3); }
+.recommendation-item { display: grid; gap: var(--space-1); min-width: 0; }
+.recommendation-item strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recommendation-item small { color: var(--muted); }
+.recommendation-image { position: relative; height: 155px; background: var(--tint); border-radius: 8px; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: .76rem; }
+.exclude-choice { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .78rem; font-weight: 500; margin-top: 2px; }
+.exclude-choice input { width: 15px; height: 15px; }
+@media (max-width: 700px) { .discover-layout { grid-template-columns: 1fr; } .discover-results { grid-column: auto; margin-top: 2px; } .recommendation .section-heading { align-items: flex-start; flex-direction: column; } .recommendation-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

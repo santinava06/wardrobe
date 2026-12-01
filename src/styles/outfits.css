@@ -1,0 +1,18 @@
+.roulette-panel { margin-bottom: 20px; }
+.roulette-panel .section-heading p { color: var(--muted); margin-top: var(--space-2); }
+.roulette-items { display: grid; grid-template-columns: repeat(3, minmax(0, 145px)); gap: 10px; margin: 18px 0; }
+.roulette-items small { color: var(--muted); }
+.outfit-cover, .outfit-cover-preview { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--tint); border-radius: var(--space-2); overflow: hidden; }
+.outfit-cover-preview { max-width: 400px; }
+.cover-remove { display: flex; align-items: center; gap: var(--space-2); }
+.cover-remove input[type="checkbox"] { width: 18px; height: 18px; }
+.outfit-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-4); }
+.outfit-card { display: grid; gap: var(--space-3); }
+.outfit-card p, .outfit-empty { color: var(--muted); }
+.outfit-images { display: flex; overflow-x: auto; gap: 6px; }
+.outfit-image { position: relative; flex: 0 0 105px; aspect-ratio: 4/5; background: var(--tint); border-radius: 7px; overflow: hidden; }
+.outfit-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-3); margin-top: 15px; }
+.outfit-choice { display: grid; grid-template-columns: auto 1fr; gap: 6px; align-items: center; font-weight: 500; }
+.outfit-choice input[type="checkbox"] { width: 18px; height: 18px; }
+.outfit-thumb { position: relative; grid-column: 1 / -1; aspect-ratio: 4/5; background: var(--tint); border-radius: 7px; overflow: hidden; }
+@media (max-width: 520px) { .roulette-panel .section-heading { align-items: flex-start; flex-direction: column; } }

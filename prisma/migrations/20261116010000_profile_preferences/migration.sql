@@ -1,0 +1,5 @@
+ALTER TABLE "User"
+  ADD COLUMN "stylePreferences" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+  ADD COLUMN "city" TEXT NOT NULL DEFAULT '',
+  ADD COLUMN "temperatureUnit" TEXT NOT NULL DEFAULT 'C',
+  ADD COLUMN "notificationsEnabled" BOOLEAN NOT NULL DEFAULT false;

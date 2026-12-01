@@ -1,0 +1,10 @@
+CREATE TABLE "SyncOperation" (
+  "id" TEXT NOT NULL,
+  "userId" TEXT NOT NULL,
+  "entityId" TEXT NOT NULL,
+  "result" JSONB NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "SyncOperation_pkey" PRIMARY KEY ("id")
+);
+CREATE INDEX "SyncOperation_userId_idx" ON "SyncOperation"("userId");
+ALTER TABLE "SyncOperation" ADD CONSTRAINT "SyncOperation_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

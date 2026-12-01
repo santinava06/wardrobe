@@ -1,0 +1,185 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Availability {
+  AVAILABLE
+  LAUNDRY
+  UNAVAILABLE
+}
+
+model User {
+  id           String @id @default(uuid())
+  email        String @unique
+  name         String
+  passwordHash String
+  avatar       String?
+  theme        String @default("system")
+  stylePreferences String[] @default([])
+  city         String @default("")
+  temperatureUnit String @default("C")
+  notificationsEnabled Boolean @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     Session[]
+  categories   Category[]
+  clothing     ClothingItem[]
+  images       ClothingImage[]
+  outfits      Outfit[]
+  history      OutfitHistory[]
+  wishlist     WishlistItem[]
+  syncOperations SyncOperation[]
+}
+
+model SyncOperation {
+  id        String @id
+  userId    String
+  entityId  String
+  result    Json
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Session {
+  tokenHash String @id
+  userId    String
+  expiresAt DateTime
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model AuthAttempt {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model Category {
+  id        String @id @default(uuid())
+  userId    String
+  name      String
+  parentId  String?
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent    Category? @relation("CategoryTree", fields: [userId, parentId], references: [userId, id])
+  children  Category[] @relation("CategoryTree")
+  clothing  ClothingItem[]
+  @@unique([userId, id])
+  @@index([userId, parentId])
+}
+
+model ClothingItem {
+  id              String @id @default(uuid())
+  userId          String
+  categoryId      String
+  name            String
+  description     String @default("")
+  primaryColor    String
+  secondaryColors String[] @default([])
+  brand           String @default("")
+  season          String
+  style           String
+  occasion        String @default("")
+  status          Availability @default(AVAILABLE)
+  isFavorite      Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        Category @relation(fields: [userId, categoryId], references: [userId, id])
+  images          ClothingImage[]
+  outfitItems     OutfitItem[]
+  historyItems    OutfitHistoryItem[]
+  @@unique([userId, id])
+  @@index([userId, categoryId])
+  @@index([userId, createdAt])
+}
+
+model ClothingImage {
+  id        String @id @default(uuid())
+  userId    String
+  itemId    String
+  key       String @unique
+  thumbnailKey String? @unique
+  position  Int
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      ClothingItem @relation(fields: [userId, itemId], references: [userId, id], onDelete: Cascade)
+  @@unique([itemId, position])
+  @@index([userId])
+}
+
+model Outfit {
+  id          String @id @default(uuid())
+  userId      String
+  name        String
+  description String @default("")
+  coverImage  String?
+  occasion    String
+  season      String
+  style       String
+  isFavorite  Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       OutfitItem[]
+  history     OutfitHistory[]
+  @@unique([userId, id])
+}
+
+model OutfitItem {
+  id             String @id @default(uuid())
+  userId         String
+  outfitId       String
+  clothingItemId String
+  position       Int
+  outfit         Outfit @relation(fields: [userId, outfitId], references: [userId, id], onDelete: Cascade)
+  clothing       ClothingItem @relation(fields: [userId, clothingItemId], references: [userId, id])
+  @@unique([outfitId, clothingItemId])
+  @@unique([outfitId, position])
+  @@index([userId, clothingItemId])
+}
+
+model OutfitHistory {
+  id        String @id @default(uuid())
+  userId    String
+  outfitId  String
+  usedAt    DateTime @db.Date
+  notes     String @default("")
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfit    Outfit @relation(fields: [userId, outfitId], references: [userId, id])
+  items     OutfitHistoryItem[]
+  @@unique([userId, id])
+  @@index([userId, usedAt])
+  @@index([userId, outfitId])
+}
+
+model OutfitHistoryItem {
+  userId         String
+  historyId      String
+  clothingItemId String
+  history        OutfitHistory @relation(fields: [userId, historyId], references: [userId, id], onDelete: Cascade)
+  clothing       ClothingItem @relation(fields: [userId, clothingItemId], references: [userId, id], onDelete: Restrict)
+  @@id([historyId, clothingItemId])
+  @@index([userId, clothingItemId])
+}
+
+model WishlistItem {
+  id        String @id @default(uuid())
+  userId    String
+  name      String
+  imageUrl  String?
+  category  String
+  notes     String @default("")
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
